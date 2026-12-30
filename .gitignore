@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Vite
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment & Secrets
+.env
+.env.local
+
+# SQLite local DB
+data/*.db
+data/*.sqlite*
+
+# macOS
+.DS_Store
+
+# Temporary / Logs
+*.log
