@@ -1,6 +1,31 @@
-# Daftar Referensi Terverifikasi (OpenAlex)
+# Panduan Referensi & Kesiapan Paparan Seminar
 
-Seluruh **30 referensi** di bawah ini diambil langsung dari API **OpenAlex** (`https://api.openalex.org/works`) lengkap dengan abstrak asli, DOI, jumlah sitasi saat pengambilan, serta pemetaan bagian artikel yang mengutipnya.
+Dokumen ini diselaraskan dengan **`Artikel_Prosiding_MTI_UNPAM_Audit_Keuangan_Otonom.docx`** dan aplikasi **`FinAudit`**.
+
+## Ringkasan Klaster Referensi (30 Sumber OpenAlex)
+
+| Klaster Tema | Rentang Sitasi | Fokus Utama untuk Paparan |
+| :--- | :---: | :--- |
+| Deteksi Kecurangan & Anomali Keuangan | `[1]`–`[7]` | Keterbatasan aturan statis & audit manual; peran ML dan *outlier detection*. |
+| Dataset Transaksi Semi-Sintetis | `[8]`–`[10]` | Justifikasi privasi data keuangan dan validasi kualitas dataset sintetis. |
+| LLM di Bidang Keuangan & Jejak Audit | `[11]`–`[14]` | Peluang LLM di akuntansi/keuangan serta pentingnya *audit trails* (SQLite). |
+| Risiko Halusinasi & Penalaran Bertahap | `[15]`–`[18]` | Bahaya halusinasi numerik LLM *single-prompt* dan perlunya verifikasi eksternal. |
+| Agen Otonom & Orkestrasi Multi-Agen | `[19]`–`[23]` | Arsitektur referensi AutoGen, ReAct, dan keunggulan kolaborasi multi-agen. |
+| Koreksi Mandiri & *Self-Debugging* | `[24]`–`[26]` | Umpan balik *traceback* iteratif (Reflexion & *self-debugging* hingga 3 iterasi). |
+| Eksekusi Kode & Agen Data Tabular | `[27]`–`[30]` | Keunggulan eksekusi kode Python di *sandbox* terisolasi untuk data tabular. |
+
+## Poin Tanya-Jawab (Q&A) Siap Pakai Saat Paparan
+
+1. **Mengapa menggunakan dataset semi-sintetis, bukan data riil perusahaan?**
+   Data transaksi internal bersifat rahasia dan tidak tersedia publik. Pendekatan semi-sintetis terkontrol (`random seed = 42`, 10.000 baris, 7% anomali A1–A4, *ground truth* terpisah) memungkinkan evaluasi objektif dan reproduksibel sesuai praktik riset `[8]`–`[10]`.
+2. **Mengapa tidak langsung menyuruh LLM menghitung anomali dari CSV?**
+   LLM *single-prompt* rentan mengalami halusinasi numerik dan keterbatasan konteks token pada ribuan baris transaksi `[15]`–`[17]`. Dengan meminta agen **menulis skrip Python lalu mengeksekusinya di *sandbox*** `[27]`, hasil kalkulasi bersifat deterministik dan bebas halusinasi.
+3. **Apa bukti bahwa mekanisme koreksi mandiri (*self-correction*) benar-benar berjalan?**
+   Pada skenario simulasi galat *runtime* iterasi pertama (`KeyError: 'txn_timestamp'`), *Sandbox Verifier* menangkap *traceback* dan mengirimkannya kembali ke *Coder Agent*. Pada iterasi kedua, skrip diperbaiki otomatis, lulus verifikasi, dan kedua versi kode (`v1` & `v2`) tersimpan di SQLite `data/finaudit.db` `[13]`, `[24]`, `[25]`.
+4. **Mengapa skor FinAudit mencapai 100% pada Tabel 5?**
+   Dataset bersifat semi-sintetis dengan pola anomali A1–A4 yang terdefinisi jelas dan *ground truth* terpisah. Hal ini juga disebutkan secara jujur sebagai keterbatasan penelitian pada bagian *Hasil dan Diskusi*, sehingga pengujian lanjutan pada data operasional riil menjadi agenda berikutnya.
+5. **Apa arti tanda bintang (`*`) pada Baseline 2?**
+   `Baseline 2: Single-Prompt LLM*` dimodelkan sebagai simulasi terkontrol keterbatasan konteks dan halusinasi numerik tanpa *sandbox*, dengan ESR 72,0% dan waktu 14,85 detik.
 
 ---
 
@@ -166,9 +191,9 @@ Seluruh **30 referensi** di bawah ini diambil langsung dari API **OpenAlex** (`h
 
 ## [11] BloombergGPT: A Large Language Model for Finance
 
-- **Sitasi IEEE:** [11] S. Wu, O. İrsoy, S. Z. Lu, dkk., "BloombergGPT: A Large Language Model for Finance," RePEc: Research Papers in Economics, 2023, doi: 10.48550/arxiv.2303.17564.
+- **Sitasi IEEE:** [11] S. Wu, O. İrsoy, S. Z. Lu, dkk., "BloombergGPT: A Large Language Model for Finance," arXiv preprint arXiv:2303.17564, 2023, doi: 10.48550/arxiv.2303.17564.
 - **Penulis:** Shijie Wu, Ozan İrsoy, Steven Z. Lu, Vadim Dabravolski, Mark H. Dredze, Sebastian Gehrmann dkk.
-- **Tahun / Venue:** 2023 — RePEc: Research Papers in Economics
+- **Tahun / Venue:** 2023 — arXiv preprint arXiv:2303.17564
 - **DOI / URL:** https://doi.org/10.48550/arxiv.2303.17564
 - **OpenAlex ID:** https://openalex.org/W4361866125
 - **Jumlah Sitasi (OpenAlex):** 2674
@@ -182,9 +207,9 @@ Seluruh **30 referensi** di bawah ini diambil langsung dari API **OpenAlex** (`h
 
 ## [12] Triple-Entry Accounting as a Means of Auditing Large Language Models
 
-- **Sitasi IEEE:** [12] K. Sgantzos, M. A. Hemairy, P. Tzavaras, dkk., "Triple-Entry Accounting as a Means of Auditing Large Language Models," Journal of risk and financial management, 2023, doi: 10.3390/jrfm16090383.
+- **Sitasi IEEE:** [12] K. Sgantzos, M. A. Hemairy, P. Tzavaras, dkk., "Triple-Entry Accounting as a Means of Auditing Large Language Models," Journal of Risk and Financial Management, 2023, doi: 10.3390/jrfm16090383.
 - **Penulis:** Konstantinos Sgantzos, Mohamed Al Hemairy, Panagiotis Tzavaras, Spyridon Stelios
-- **Tahun / Venue:** 2023 — Journal of risk and financial management
+- **Tahun / Venue:** 2023 — Journal of Risk and Financial Management
 - **DOI / URL:** https://doi.org/10.3390/jrfm16090383
 - **OpenAlex ID:** https://openalex.org/W4386220639
 - **Jumlah Sitasi (OpenAlex):** 36
@@ -198,7 +223,7 @@ Seluruh **30 referensi** di bawah ini diambil langsung dari API **OpenAlex** (`h
 
 ## [13] Audit Trails for Accountability in Large Language Models
 
-- **Sitasi IEEE:** [13] V. Ojewale, H. Suresh, dan S. Venkatasubramanian, "Audit Trails for Accountability in Large Language Models," arXiv, 2026, doi: 10.48550/arxiv.2601.20727.
+- **Sitasi IEEE:** [13] V. Ojewale, H. Suresh, dan S. Venkatasubramanian, "Audit Trails for Accountability in Large Language Models," arXiv preprint, 2026, doi: 10.48550/arxiv.2601.20727.
 - **Penulis:** Victor Ojewale, Harini Suresh, Suresh Venkatasubramanian
 - **Tahun / Venue:** 2026 — arXiv
 - **DOI / URL:** https://doi.org/10.48550/arxiv.2601.20727
@@ -278,9 +303,9 @@ Seluruh **30 referensi** di bawah ini diambil langsung dari API **OpenAlex** (`h
 
 ## [18] Chain-Of-Thought Prompting Elicits Reasoning in Large Language Models
 
-- **Sitasi IEEE:** [18] J. W. Wei, X. Wang, D. Schuurmans, dkk., "Chain-Of-Thought Prompting Elicits Reasoning in Large Language Models," neural information processing systems, 2022, doi: 10.52202/068431-1800.
+- **Sitasi IEEE:** [18] J. W. Wei, X. Wang, D. Schuurmans, dkk., "Chain-Of-Thought Prompting Elicits Reasoning in Large Language Models," Advances in Neural Information Processing Systems (NeurIPS), 2022, doi: 10.52202/068431-1800.
 - **Penulis:** Jason W. Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia dkk.
-- **Tahun / Venue:** 2022 — neural information processing systems
+- **Tahun / Venue:** 2022 — Advances in Neural Information Processing Systems (NeurIPS)
 - **DOI / URL:** https://doi.org/10.52202/068431-1800
 - **OpenAlex ID:** https://openalex.org/W7133224126
 - **Jumlah Sitasi (OpenAlex):** 43431
@@ -310,7 +335,7 @@ Seluruh **30 referensi** di bawah ini diambil langsung dari API **OpenAlex** (`h
 
 ## [20] AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation
 
-- **Sitasi IEEE:** [20] Q. Wu, G. Bansal, J. Zhang, dkk., "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation," arXiv, 2023, doi: 10.48550/arxiv.2308.08155.
+- **Sitasi IEEE:** [20] Q. Wu, G. Bansal, J. Zhang, dkk., "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation," arXiv preprint, 2023, doi: 10.48550/arxiv.2308.08155.
 - **Penulis:** Qingyun Wu, Gagan Bansal, Jieyu Zhang, Yiran Wu, Beibin Li, Erkang Zhu dkk.
 - **Tahun / Venue:** 2023 — arXiv
 - **DOI / URL:** https://doi.org/10.48550/arxiv.2308.08155
@@ -326,9 +351,9 @@ Seluruh **30 referensi** di bawah ini diambil langsung dari API **OpenAlex** (`h
 
 ## [21] Large Language Model Based Multi-agents: A Survey of Progress and Challenges
 
-- **Sitasi IEEE:** [21] T. Guo, X. Chen, Y. Wang, dkk., "Large Language Model Based Multi-agents: A Survey of Progress and Challenges," International Joint Conference on Artificial Intelligence, 2024, doi: 10.24963/ijcai.2024/890.
+- **Sitasi IEEE:** [21] T. Guo, X. Chen, Y. Wang, dkk., "Large Language Model Based Multi-agents: A Survey of Progress and Challenges," Proc. Int. Joint Conf. Artif. Intell. (IJCAI), 2024, doi: 10.24963/ijcai.2024/890.
 - **Penulis:** Taicheng Guo, Xiuying Chen, Yaqi Wang, Ruidi Chang, Shichao Pei, Nitesh V. Chawla dkk.
-- **Tahun / Venue:** 2024 — International Joint Conference on Artificial Intelligence
+- **Tahun / Venue:** 2024 — Proc. Int. Joint Conf. Artif. Intell. (IJCAI)
 - **DOI / URL:** https://doi.org/10.24963/ijcai.2024/890
 - **OpenAlex ID:** https://openalex.org/W4401023556
 - **Jumlah Sitasi (OpenAlex):** 2949
@@ -342,9 +367,9 @@ Seluruh **30 referensi** di bawah ini diambil langsung dari API **OpenAlex** (`h
 
 ## [22] Improving Factuality and Reasoning in Language Models through Multiagent Debate
 
-- **Sitasi IEEE:** [22] Y. Du, S. Li, A. B. Torralba, dkk., "Improving Factuality and Reasoning in Language Models through Multiagent Debate," International Conference on Machine Learning, 2024, doi: 10.48550/arxiv.2305.14325.
+- **Sitasi IEEE:** [22] Y. Du, S. Li, A. B. Torralba, dkk., "Improving Factuality and Reasoning in Language Models through Multiagent Debate," Proc. Int. Conf. Mach. Learn. (ICML), 2024, doi: 10.48550/arxiv.2305.14325.
 - **Penulis:** Yilun Du, Shuang Li, Antonio B. Torralba, Joshua B. Tenenbaum, Igor Mordatch
-- **Tahun / Venue:** 2024 — International Conference on Machine Learning
+- **Tahun / Venue:** 2024 — Proc. Int. Conf. Mach. Learn. (ICML)
 - **DOI / URL:** https://doi.org/10.48550/arxiv.2305.14325
 - **OpenAlex ID:** https://openalex.org/W4378509427
 - **Jumlah Sitasi (OpenAlex):** 3615
@@ -358,9 +383,9 @@ Seluruh **30 referensi** di bawah ini diambil langsung dari API **OpenAlex** (`h
 
 ## [23] ReAct: Synergizing Reasoning and Acting in Language Models
 
-- **Sitasi IEEE:** [23] S. Yao, J. W. Zhao, D. Yu, dkk., "ReAct: Synergizing Reasoning and Acting in Language Models," International Conference on Learning Representations, 2023, doi: 10.48550/arxiv.2210.03629.
+- **Sitasi IEEE:** [23] S. Yao, J. W. Zhao, D. Yu, dkk., "ReAct: Synergizing Reasoning and Acting in Language Models," Proc. Int. Conf. Learn. Represent. (ICLR), 2023, doi: 10.48550/arxiv.2210.03629.
 - **Penulis:** Shunyu Yao, Jeffrey W. Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik R Narasimhan dkk.
-- **Tahun / Venue:** 2023 — International Conference on Learning Representations
+- **Tahun / Venue:** 2023 — Proc. Int. Conf. Learn. Represent. (ICLR)
 - **DOI / URL:** https://doi.org/10.48550/arxiv.2210.03629
 - **OpenAlex ID:** https://openalex.org/W4304195432
 - **Jumlah Sitasi (OpenAlex):** 17769
@@ -374,9 +399,9 @@ Seluruh **30 referensi** di bawah ini diambil langsung dari API **OpenAlex** (`h
 
 ## [24] Reflexion: language agents with verbal reinforcement learning
 
-- **Sitasi IEEE:** [24] N. Shinn, F. Cassano, A. Gopinath, dkk., "Reflexion: language agents with verbal reinforcement learning," neural information processing systems, 2023, doi: 10.52202/075280-0377.
+- **Sitasi IEEE:** [24] N. Shinn, F. Cassano, A. Gopinath, dkk., "Reflexion: language agents with verbal reinforcement learning," Advances in Neural Information Processing Systems (NeurIPS), 2023, doi: 10.52202/075280-0377.
 - **Penulis:** Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik R Narasimhan, Shunyu Yao
-- **Tahun / Venue:** 2023 — neural information processing systems
+- **Tahun / Venue:** 2023 — Advances in Neural Information Processing Systems (NeurIPS)
 - **DOI / URL:** https://doi.org/10.52202/075280-0377
 - **OpenAlex ID:** https://openalex.org/W7133222210
 - **Jumlah Sitasi (OpenAlex):** 12207
@@ -390,9 +415,9 @@ Seluruh **30 referensi** di bawah ini diambil langsung dari API **OpenAlex** (`h
 
 ## [25] Teaching Large Language Models to Self-Debug
 
-- **Sitasi IEEE:** [25] X. Chen, M. Lin, N. Schärli, dkk., "Teaching Large Language Models to Self-Debug," International Conference on Learning Representations, 2024, doi: 10.48550/arxiv.2304.05128.
+- **Sitasi IEEE:** [25] X. Chen, M. Lin, N. Schärli, dkk., "Teaching Large Language Models to Self-Debug," Proc. Int. Conf. Learn. Represent. (ICLR), 2024, doi: 10.48550/arxiv.2304.05128.
 - **Penulis:** Xinyun Chen, Maxwell Lin, Nathanael Schärli, Denny Zhou
-- **Tahun / Venue:** 2024 — International Conference on Learning Representations
+- **Tahun / Venue:** 2024 — Proc. Int. Conf. Learn. Represent. (ICLR)
 - **DOI / URL:** https://doi.org/10.48550/arxiv.2304.05128
 - **OpenAlex ID:** https://openalex.org/W4365205411
 - **Jumlah Sitasi (OpenAlex):** 1679
@@ -422,9 +447,9 @@ Seluruh **30 referensi** di bawah ini diambil langsung dari API **OpenAlex** (`h
 
 ## [27] Executable Code Actions Elicit Better LLM Agents
 
-- **Sitasi IEEE:** [27] X. Wang, Y. Chen, L. Yuan, dkk., "Executable Code Actions Elicit Better LLM Agents," International Conference on Machine Learning, 2024, doi: 10.48550/arxiv.2402.01030.
+- **Sitasi IEEE:** [27] X. Wang, Y. Chen, L. Yuan, dkk., "Executable Code Actions Elicit Better LLM Agents," Proc. Int. Conf. Mach. Learn. (ICML), 2024, doi: 10.48550/arxiv.2402.01030.
 - **Penulis:** Xingyao Wang, Yangyi Chen, Lifan Yuan, Yizhe Zhang, Yunzhu Li, Hao Peng dkk.
-- **Tahun / Venue:** 2024 — International Conference on Machine Learning
+- **Tahun / Venue:** 2024 — Proc. Int. Conf. Mach. Learn. (ICML)
 - **DOI / URL:** https://doi.org/10.48550/arxiv.2402.01030
 - **OpenAlex ID:** https://openalex.org/W4391555701
 - **Jumlah Sitasi (OpenAlex):** 1120
@@ -454,7 +479,7 @@ Seluruh **30 referensi** di bawah ini diambil langsung dari API **OpenAlex** (`h
 
 ## [29] Data Interpreter: An LLM Agent For Data Science
 
-- **Sitasi IEEE:** [29] S. Hong, Y. Lin, B. Liu, dkk., "Data Interpreter: An LLM Agent For Data Science," arXiv, 2024, doi: 10.48550/arxiv.2402.18679.
+- **Sitasi IEEE:** [29] S. Hong, Y. Lin, B. Liu, dkk., "Data Interpreter: An LLM Agent For Data Science," arXiv preprint, 2024, doi: 10.48550/arxiv.2402.18679.
 - **Penulis:** Sirui Hong, Yizhang Lin, Bang Liu, Bangbang Liu, Binhao Wu, Ceyao Zhang dkk.
 - **Tahun / Venue:** 2024 — arXiv
 - **DOI / URL:** https://doi.org/10.48550/arxiv.2402.18679
